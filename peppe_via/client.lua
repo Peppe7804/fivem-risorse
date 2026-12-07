@@ -1,0 +1,6 @@
+RegisterCommand('peppe_via', function()
+    local p = GetEntityCoords(PlayerPedId())
+    local strada, incrocio = GetStreetNameAtCoord(p.x, p.y, p.z)
+    local nome = GetStreetNameFromHashKey(strada)
+    print(incrocio ~= 0 and (nome .. ' / ' .. GetStreetNameFromHashKey(incrocio)) or nome)
+end, false)
